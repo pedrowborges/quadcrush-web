@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png?v=2">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body data-page="news">
 <header class="top">
@@ -78,12 +78,12 @@
    the system share sheet where there is one; plus copy link, X, Facebook, Reddit and WhatsApp */
 document.querySelectorAll("article.post[id]").forEach((a) => {
   const pt = !!a.closest('[data-only="pt"]');
-  const [share, copy, copied, ask] = pt ? ["Compartilhar", "Copiar link", "Copiado!", "Copie este link:"] : ["Share", "Copy link", "Copied!", "Copy this link:"];
+  const [share, send, copy, copied, ask] = pt ? ["Compartilhar", "Enviar", "Copiar link", "Copiado!", "Copie este link:"] : ["Share", "Share", "Copy link", "Copied!", "Copy this link:"];
   const url = "https://quadcrush.com/blog.html" + (pt ? "?lang=pt" : "?lang=en") + "#" + a.id, h = a.querySelector("h2").textContent, title = h.includes("Quadcrush") ? h : h + " · Quadcrush";
   const u = encodeURIComponent(url), t = encodeURIComponent(title);
   const row = document.createElement("div"); row.className = "share";
   row.innerHTML = `<span>${share}</span>
-    ${navigator.share ? `<button class="pbtn small yellow" data-act="native" type="button">${share}…</button>` : ""}
+    ${navigator.share ? `<button class="pbtn small yellow" data-act="native" type="button">${send}…</button>` : ""}
     <button class="pbtn small" data-act="copy" type="button">${copy}</button>
     <a class="pbtn small" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${t}&url=${u}">X</a>
     <a class="pbtn small" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a>
