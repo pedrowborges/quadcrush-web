@@ -3,7 +3,7 @@
 "use strict";
 window.Board = class {
   constructor({ auto = false, onLink, onClear, onStart } = {}) {
-    Object.assign(this, { N: 6, auto, onLink, onClear, onStart, path: [], loop: false, bits: [], score: 0, squares: 0, stamp: 0, stampCol: "#fc0", busy: 0, idle: 0, t: 0, touched: false, tip: null, bar: 0, script: null });
+    Object.assign(this, { N: 6, auto, onLink, onClear, onStart, path: [], loop: false, bits: [], score: 0, squares: 0, stamp: 0, busy: 0, idle: 0, t: 0, touched: false, tip: null, bar: 0, script: null });
     this.fill();
   }
   rnd(not = -1) { let c; do c = Math.floor(Math.random() * 5); while (c === not); return c; }
@@ -46,7 +46,7 @@ window.Board = class {
     this.busy = loop ? .34 : .16; this.after = { k: loop ? k : -1 }; this.idle = 0;
     this.onClear && this.onClear(cells.length, loop, k);
   }
-  puff(c, r, k, n) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.3, s = 60 + Math.random() * 190; this.bits.push({ x: c * 54 + 27, y: r * 54 + 27, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 60, t: 0, s: 4 + 4 * Math.floor(Math.random() * 3), c: Math.random() < .3 ? "#fff" : ART.TILES[k][0] }); } }
+  puff(c, r, k, n) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.3, s = 60 + Math.random() * 190; this.bits.push({ x: c * 54 + 27, y: r * 54 + 27, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 60, t: 0, s: 4 + 4 * Math.floor(Math.random() * 3), c: Math.random() < .3 ? -1 : k }); } }
   drop() {
     const fresh = new Set();
     this.g.forEach((col, c) => {
@@ -83,8 +83,8 @@ window.Board = class {
   }
   /** Draws the board at 0,0 in its own 324x324 space, with a 9 px frame around. */
   draw(o, skin, showHint, clear) {
-    const S = 48, at = (c, r) => [c * 54 + 27, r * 54 + 27];
-    o.fillStyle = "#3a3a40"; ART.rr(o, -9, -9, 342, 342, 4); o.fillStyle = clear ? "rgba(17,17,20,.94)" : "#111114"; ART.rr(o, -6, -6, 336, 336, 3);
+    const S = clear ? 46 : 48, at = (c, r) => [c * 54 + 27, r * 54 + 27];
+    if (clear) { o.fillStyle = "rgba(0,0,0,.85)"; ART.rr(o, -6, -6, 336, 336, 8); } else { o.fillStyle = "#3a3a40"; ART.rr(o, -9, -9, 342, 342, 4); o.fillStyle = "#111114"; ART.rr(o, -6, -6, 336, 336, 3); }
     o.save(); o.beginPath(); o.rect(-6, -6, 336, 336); o.clip();
     if (this.loop) { const j = Math.floor(this.t * 30) % 2; o.translate(j * 2 - 1, 1 - j * 2); }
     const sel = new Set(this.path.map((p) => p.join())), lit = this.loop && this.g[this.path[0][0]][this.path[0][1]].c;
@@ -99,19 +99,24 @@ window.Board = class {
     if (this.path.length) {
       const pts = this.path.map((p) => at(...p)), k = this.g[this.path[0][0]][this.path[0][1]].c;
       if (this.loop) pts.push(at(...this.path[this.loopAt]));
-      if (pts.length > 1) { stroke(pts, 14, "#000"); stroke(pts, 8, this.loop ? "#fff" : ART.TILES[k][0]); }
+      if (pts.length > 1) { stroke(pts, 14, "#000"); stroke(pts, 8, this.loop && !clear ? "#fff" : ART.inks(skin, k)); }
       if (this.tip) { o.fillStyle = "rgba(255,255,255,.3)"; o.strokeStyle = "#fff"; o.lineWidth = 3; o.beginPath(); o.arc(...this.tip, 17, 0, 7); o.fill(); o.stroke(); }
     } else if (showHint && this.still()) {
       const h = this.hint();
       if (h) { const p = (this.t * 1.6) % 6, n = Math.min(4, Math.floor(p)), f = Math.min(1, p - n), pts = h.slice(0, n + 1).map((q) => at(...q)); if (n < 4) pts.push([0, 1].map((j) => at(...h[n])[j] + (at(...h[n + 1])[j] - at(...h[n])[j]) * f)); if (pts.length > 1) { stroke(pts, 12, "#000"); stroke(pts, 6, "#fff"); } const e = pts[pts.length - 1]; o.fillStyle = "rgba(255,255,255,.35)"; o.strokeStyle = "#fff"; o.lineWidth = 3; o.beginPath(); o.arc(e[0], e[1], 16, 0, 7); o.fill(); o.stroke(); }
     }
     o.restore();
-    this.bits.forEach((b) => { o.globalAlpha = 1 - b.t / .6; o.fillStyle = b.c; o.fillRect(Math.round(b.x - b.s / 2), Math.round(b.y - b.s / 2), b.s, b.s); }); o.globalAlpha = 1;
-    if (this.stamp > 0) {
+    this.bits.forEach((b) => { o.globalAlpha = 1 - b.t / .6; o.fillStyle = b.c < 0 ? "#fff" : ART.inks(skin, b.c); o.fillRect(Math.round(b.x - b.s / 2), Math.round(b.y - b.s / 2), b.s, b.s); }); o.globalAlpha = 1;
+    if (this.stamp > 0 && !clear) {
       const p = 1 - this.stamp, s = p < .15 ? .3 + p / .15 * .9 : p < .22 ? 1.2 - (p - .15) / .07 * .2 : 1;
       o.save(); o.globalAlpha = Math.min(1, this.stamp * 5); o.translate(162, 162); o.rotate(-.06); o.font = ART.font("ps", Math.round(38 * s)); o.textAlign = "center"; o.textBaseline = "middle";
       o.fillStyle = "#000"; for (const [x, y] of [[-4, 0], [4, 0], [0, -4], [0, 4], [5, 7]]) o.fillText("SQUARE!", x, y);
       o.fillStyle = this.stampCol; o.fillText("SQUARE!", 0, 0); o.restore();
+    } else if (this.stamp > 0) {
+      // In the phones, the game's own banner: a white strip that pops and blinks out.
+      const p = 1 - this.stamp, s = p < .08 ? 1.5 : p < .16 ? 1.25 : p < .24 ? 1.1 : 1, w = 25 * 7;
+      o.save(); o.translate(162, 162); o.scale(s, s); o.globalAlpha = this.stamp < .2 ? .5 : 1; o.fillStyle = "rgba(255,255,255,.88)"; o.fillRect(-w / 2 - 25, -31, w + 50, 62);
+      ART.txt(o, "SQUARE!", 0, 13, 25, "#000", "center", "ps", 1, "#a8a8b0"); o.restore();
     }
   }
 };

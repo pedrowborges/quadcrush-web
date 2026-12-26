@@ -8,12 +8,16 @@ let lang = "en"; const tr = (o) => (o == null ? "" : typeof o === "string" ? o :
 const TILES = [["#ff2e2e", "#8a0a0a", "#ff8a7a"], ["#ffcc00", "#7a5a00", "#ffee55"], ["#00c8ff", "#00507a", "#8ae8ff"], ["#4dff5a", "#0f6a1a", "#b8ffbe"], ["#ff4fd8", "#7a0a62", "#ffb0ef"]];
 const PASTEL = [["#ff9a9a", "#b85a62", "#ffd0cc"], ["#ffe08a", "#b8903c", "#fff4c8"], ["#9adfff", "#4a90b4", "#d4f3ff"], ["#a8f0b0", "#58a868", "#dcffe0"], ["#ffb0ea", "#b45a9e", "#ffe0f8"]];
 const GLY = [["00000", "01110", "01110", "01110", "00000"], ["00100", "00100", "11111", "00100", "00100"], ["00100", "01110", "11111", "01110", "00100"], ["00000", "11111", "00000", "11111", "00000"], ["11111", "10001", "10001", "10001", "11111"]];
-const PIPS = [["00000", "00000", "00100", "00000", "00000"], ["10000", "00000", "00000", "00000", "00001"], ["10000", "00000", "00100", "00000", "00001"], ["10001", "00000", "00000", "00000", "10001"], ["10001", "00000", "00100", "00000", "10001"]];
-const SUITS = [["01010", "11111", "11111", "01110", "00100"], ["00100", "01110", "11111", "01110", "00100"], ["01110", "01110", "11111", "11011", "00100"], ["00100", "01110", "11111", "11111", "00100"], ["00100", "11111", "01110", "11011", "10001"]];
-const FACES = [["01010", "01010", "00000", "10001", "01110"], ["00000", "11011", "00000", "01110", "00000"], ["01010", "01010", "00000", "00100", "00100"], ["10001", "01010", "00000", "01110", "10001"], ["01010", "11111", "11111", "00000", "01110"]];
-const SKINS = [["classica", { en: "CLASSIC", pt: "CLÁSSICA" }], ["pastel", "PASTEL"], ["neon", "NEON"], ["dados", { en: "DICE", pt: "DADOS" }],
-  ["naipes", { en: "SUITS", pt: "NAIPES" }], ["carinhas", { en: "FACES", pt: "CARINHAS" }], ["cristal", { en: "CRYSTAL", pt: "CRISTAL" }], ["scanline", "SCANLINE"]];
-const BACKS = [["", { en: "DEFAULT", pt: "PADRÃO" }], ["estrelas", { en: "STARS", pt: "ESTRELAS" }], ["chuva", { en: "RAIN", pt: "CHUVA" }], ["grade", { en: "NEON GRID", pt: "GRADE NEON" }], ["circuito", { en: "CIRCUIT", pt: "CIRCUITO" }]];
+const SWEET = [["#ff7d74"], PASTEL[1], PASTEL[2], PASTEL[3], ["#f9a4f6"]], CUTE = ["pastel", "bichinhos", "kawaii", "jardim", "algodao", "gelatina"];
+/** Piece looks and backgrounds of the shop, in the shop's order (game/scripts/catalog.gd): the rows of game/pieces.png and the frames of game/thumbs.png. */
+const both = (l) => l.map(([id, pt, en]) => [id, { en: en || pt, pt }]);
+const SKINS = both([["classica", "CLÁSSICA", "CLASSIC"], ["pastel", "PASTEL"], ["bichinhos", "BICHINHOS", "CRITTERS"], ["neon", "NEON"], ["dados", "DADOS", "DICE"], ["docinhos", "DOCINHOS", "SWEETS"], ["kawaii", "KAWAII"],
+  ["cristal", "CRISTAL", "CRYSTAL"], ["naipes", "NAIPES", "SUITS"], ["jardim", "JARDIM", "GARDEN"], ["algodao", "ALGODÃO", "COTTON CANDY"], ["scanline", "SCANLINE"], ["carinhas", "CARINHAS", "FACES"], ["gelatina", "GELATINA", "JELLY"]]);
+const BACKS = both([["", "PADRÃO", "DEFAULT"], ["estrelas", "ESTRELAS", "STARS"], ["espaco", "DEEP SPACE"], ["chuva", "HACKED"], ["grade", "GRADE NEON", "NEON GRID"], ["circuito", "CIRCUITO", "CIRCUIT"], ["tubos", "TUBOS", "TUBES"], ["montanha", "MONTANHA", "MOUNTAIN"],
+  ["cristal", "CRISTAL", "CRYSTAL"], ["blocos", "BLOCOS", "BLOCKS"], ["aurora", "AURORA"], ["rosa", "ROSA GLITTER", "PINK GLITTER"], ["holo", "BRILHO HOLO", "HOLO SHINE"], ["globo", "GLOBO", "DISCO BALL"], ["globo_azul", "GLOBO DEBRA", "DEBRA DISCO"], ["coracao", "CORAÇÃO", "HEARTS"],
+  ["sereia", "SEREIA", "MERMAID"], ["purpurina", "PURPURINA", "GLITTER DUST"], ["gatinhos", "GATINHOS", "KITTIES"], ["morango", "MORANGO", "STRAWBERRY"], ["nuvens", "NUVENS", "CLOUDS"], ["lacinhos", "LACINHOS", "BOWS"], ["jardim", "JARDIM", "GARDEN"], ["docinhos", "DOCINHOS", "SWEETS"]]);
+const inks = (skin, i) => (skin === "docinhos" ? SWEET : CUTE.includes(skin) ? PASTEL : TILES)[i][0];
+const PIECES = new Image(); PIECES.src = "game/pieces.png";
 const CARDS = [
   { n: { en: "MAGNET", pt: "ÍMÃ" }, r: "#a8a8b0", i: ["1100011", "1100011", "1100011", "1100011", "1100011", "0111110", "0011100"] },
   { n: { en: "FUSE", pt: "PAVIO" }, r: "#00c8ff", i: ["0000110", "0001000", "0111100", "1111110", "1111110", "1111110", "0111100"] },
@@ -26,7 +30,7 @@ const BOSSES = [
   { id: "gravidade", c: "#ff7a00", n: { en: "GRAVITY", pt: "GRAVIDADE" } }];
 const IMG = {};
 BOSSES.forEach((b) => { const i = new Image(); i.src = "img/chefe_" + b.id + "_0.png"; IMG[b.id] = i; });
-/** One 11x11 piece, drawn like Art.skinned in the game, cached as a tiny canvas. */
+/** One 11x11 piece, straight from the game, cached as a tiny canvas. */
 const TCACHE = {};
 function pieceImg(skin, i) {
   const key = skin + i;
@@ -35,18 +39,7 @@ function pieceImg(skin, i) {
   const rect = (a, b, w, h, col) => { x.fillStyle = col; x.fillRect(a, b, w, h); };
   if (skin === "white") { rect(0, 0, 11, 11, "#fff"); }
   else if (skin === "off") { const d = TILES[i][1]; rect(0, 0, 11, 11, d); rect(1, 1, 9, 9, "#0a0a0c"); glyph(x, GLY[i], d); }
-  else {
-    const [body, dark, lit] = (skin === "pastel" ? PASTEL : TILES)[i];
-    rect(0, 0, 11, 11, body);
-    if (skin === "neon") { rect(1, 1, 9, 9, "#0a0a0c"); glyph(x, GLY[i], lit); }
-    else if (skin === "cristal") { for (let j = 0; j < 5; j++) { rect(1 + j, 1 + j, 9 - 2 * j, 1, lit); if (j < 4) rect(1 + j, 9 - j, 9 - 2 * j, 1, dark); } glyph(x, GLY[i], "#fff"); }
-    else if (skin === "scanline") { [2, 4, 6, 8].forEach((yy) => rect(0, yy, 11, 1, dark)); glyph(x, GLY[i], "#fff"); }
-    else {
-      rect(1, 1, 8, 1, lit); rect(1, 1, 1, 8, lit); rect(2, 9, 8, 1, dark); rect(9, 2, 1, 8, dark);
-      const g = { dados: [PIPS[i], "#000"], naipes: [SUITS[i], "#000"], carinhas: [FACES[i], "#000"], pastel: [GLY[i], dark] }[skin] || [GLY[i], mix(body, dark, .55)];
-      glyph(x, g[0], g[1]);
-    }
-  }
+  else x.drawImage(PIECES, i * 11, SKINS.findIndex((k) => k[0] === skin) * 11, 11, 11, 0, 0, 11, 11);
   [[0, 0], [10, 0], [0, 10], [10, 10]].forEach(([a, b]) => x.clearRect(a, b, 1, 1));
   return (TCACHE[key] = c);
 }
@@ -163,6 +156,6 @@ function cardAt(o, x, y, w, C, f = {}) {
   }
   o.restore();
 }
-const ready = Promise.all([...Object.values(IMG).map((i) => i.decode().catch(() => {})), ...['20px "PS2P"', '16px "Silk"', '700 16px "Silk"', '22px "Jersey 15"'].map((f) => document.fonts.load(f))]);
-return { TILES, PASTEL, SKINS, BACKS, BOSSES, IMG, pieceImg, tile, rr, pmap, txt, font, mix, shareCard, cardAt, logoAt, ready, clamp, setLang(l) { lang = l === "pt" ? "pt" : "en"; } };
+const ready = Promise.all([...[PIECES, ...Object.values(IMG)].map((i) => i.decode().catch(() => {})), ...['20px "PS2P"', '16px "Silk"', '700 16px "Silk"', '22px "Jersey 15"'].map((f) => document.fonts.load(f))]);
+return { inks, TILES, PASTEL, SKINS, BACKS, BOSSES, IMG, pieceImg, tile, rr, pmap, txt, font, mix, shareCard, cardAt, logoAt, ready, clamp, setLang(l) { lang = l === "pt" ? "pt" : "en"; } };
 })();

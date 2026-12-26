@@ -20,7 +20,8 @@
     "connect.p": ["Drag through pieces of the same color. Come back to a piece you already linked and the line closes a square: every piece of that color leaves the board.",
       "Arraste pelas peças da mesma cor. Volte a uma peça que já está na linha e ela fecha um quadrado: todas as peças daquela cor saem do tabuleiro."],
     "connect.try": ["This board is real. Play it.", "Este tabuleiro é de verdade. Jogue."],
-    "hud.score": ["SCORE", "PONTOS"], "hud.squares": ["SQUARES", "QUADRADOS"], "hud.moves": ["MOVES", "JOGADAS"], "hud.level": ["LEVEL 12", "FASE 12"], "hud.bar": ["CARD BAR", "BARRA DE CARTA"],
+    "hud.score": ["SCORE", "PONTOS"], "hud.squares": ["SQUARES", "QUADRADOS"], "hud.moves": ["MOVES", "JOGADAS"], "hud.sector": ["SECTOR {0}", "SETOR {0}"], "hud.best": ["BEST: SECTOR 9", "RECORDE: SETOR 9"], "hud.card": ["CARD {0}", "CARTA {0}"],
+    "hud.shuf": ["SHUFFLE", "EMBARALHAR"], "hud.brush": ["BRUSH", "PINCEL"], "hud.undo": ["HOURGLASS", "AMPULHETA"], "hud.how": ["HOW TO PLAY", "COMO JOGAR"],
     "tip.start": ["Follow the white line", "Siga a linha branca"], "tip.line": ["Good! Now close a square", "Boa! Agora feche um quadrado"],
     "tip.loop": ["Square! The whole color is gone", "Square! A cor inteira saiu"], "tip.close": ["Let go to clear the color", "Solte para limpar a cor"], "tip.more": ["Close another one", "Feche mais um"],
 

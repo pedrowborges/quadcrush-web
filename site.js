@@ -5,7 +5,7 @@ const $ = (id) => document.getElementById(id), all = (q, el = document) => [...e
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const { TILES, BOSSES, BACKS, clamp } = ART, sfx = (n, a) => SFX.play(n, a), pt = () => LANG === "pt", L = (o) => (typeof o === "string" ? o : o[pt() ? "pt" : "en"]);
 const rand = (a, b) => a + Math.random() * (b - a), pick = (a) => a[Math.floor(Math.random() * a.length)];
-let skin = "classica", back = "estrelas", time = 0;
+let skin = "classica", back = "espaco", time = 0;
 
 /** Sizes a canvas for its box: w x h drawing units, sharp on this screen. */
 function fit(cv, w, h) {
@@ -43,7 +43,7 @@ function drawFx(dt) {
   fxg.globalAlpha = 1;
 }
 
-/* ---------------- backgrounds: the ones sold in the shop, behind the page and inside the phone */
+/* ---------------- backgrounds: behind the page (the ones inside the phone are in backs.js) */
 function drawBack(o, id, t, W, H, sy = 0) {
   o.fillStyle = "#000"; o.fillRect(0, 0, W, H);
   const wrap = (v, m) => ((v % m) + m) % m;
@@ -53,13 +53,14 @@ function drawBack(o, id, t, W, H, sy = 0) {
   if (id === "circuito") for (let i = 0; i < W * H / 9000; i++) { const x = (i * 171) % (W + 200) - 200, y = wrap(i * 46 - sy * .08, H + 60) - 30, r = Math.round; o.fillStyle = "#0b4413"; o.fillRect(x, r(y), 160, 2); o.fillRect(x + 160, r(y), 2, 24); o.fillRect(x + 160, r(y) + 24, 40, 2); o.fillStyle = Math.sin(t * 3 + i) > 0 ? "#3fce4a" : "#0b4413"; o.fillRect(x + 198, r(y) + 21, 6, 6); }
 }
 const backCv = $("back"); let backAt = -1, backKey = "";
+const phoneBack = document.createElement("canvas"), pageId = () => (["", "chuva", "grade", "circuito"].includes(back) ? back : "estrelas");   // the page keeps its own drawings
 function pageBack() {
-  const key = back + innerWidth + "x" + innerHeight + scrollY, step = Math.floor(time * 15);
+  const key = pageId() + innerWidth + "x" + innerHeight + scrollY, step = Math.floor(time * 15);
   if (step === backAt && key === backKey) return;
   if (reduce && key === backKey) return;
   backAt = step; backKey = key;
   if (backCv.width !== innerWidth || backCv.height !== innerHeight) { backCv.width = innerWidth; backCv.height = innerHeight; }
-  drawBack(backCv.getContext("2d"), back, reduce ? 0 : time, innerWidth, innerHeight, scrollY);
+  drawBack(backCv.getContext("2d"), pageId(), reduce ? 0 : time, innerWidth, innerHeight, scrollY);
 }
 
 /* ---------------- the floating pieces of the first screen: click one and it bursts */
@@ -83,18 +84,35 @@ function drawPieces() {
   });
 }
 
-/* ---------------- the game inside the phones: it plays by itself */
-const hero = new Board({ auto: true }), shop = new Board({ auto: true });
-function screen(o, b, id) {
-  drawBack(o, id, time, 360, 640);
-  const box = (x, y, w, h) => { o.fillStyle = "#1d1d21"; ART.rr(o, x, y, w, h, 3); };
-  box(12, 16, 40, 32); ART.txt(o, "<", 32, 39, 12, "#a8a8b0"); ART.txt(o, TX("hud.level"), 180, 39, 13, "#ffcc00");
-  box(18, 62, 92, 64); ART.txt(o, TX("hud.moves"), 64, 82, 12, "#ffcc00", "center", "skb"); ART.txt(o, String(20 - b.squares % 12), 64, 114, 22, "#fff");
-  [0, 2, 4].forEach((c, i) => { const x = 122 + i * 76; box(x, 62, 68, 64); ART.tile(o, x + 34, 84, 26, c, { skin }); ART.txt(o, String(12 - (b.squares + i * 3) % 12), x + 34, 118, 12, "#fff"); });
-  o.save(); o.translate(18, 156); b.draw(o, skin, false, true); o.restore();
-  ART.txt(o, TX("hud.bar"), 18, 515, 13, "#a8a8b0", "left", "skb");
-  for (let i = 0; i < 12; i++) { o.fillStyle = i < b.bar ? "#00c8ff" : "#1d1d21"; o.fillRect(18 + i * 27, 523, 24, 12); }
-  ["diag", "fuse", "core"].forEach((k, i) => { const C = CARDS.find((c) => c.id === k), x = 60 + i * 88 + 2, y = 552; o.fillStyle = RAR[C.r][0]; ART.rr(o, x - 3, y - 3, 64, 80, 3); o.fillStyle = "#1d1d21"; ART.rr(o, x, y, 58, 74, 2); ART.pmap(o, C.i, x + 11.5, y + 19, 5, "#fff"); });
+/* ---------------- the game inside the phones: it plays by itself, on the game's own Run screen (game/scripts/run_hud.gd, 360 x 700) */
+const PH = 700, goalsOf = (n) => { const a = n * 2 % 5, b = (a + 1 + n % 3) % 5; return [[a, 9 + n], [b, 9 + n]]; };
+function runner() {
+  const b = new Board({ auto: true, onClear: (n, loop, k) => {
+    const R = b.run; R.moves--; R.score += n * 10 * (loop ? 2 : 1); R.meter += n; R.hit = .2; if (R.meter >= 200) { R.meter -= 200; R.card++; }
+    R.goals.forEach((g) => { if (g[0] === k) g[1] = Math.max(0, g[1] - n); }); R.done = R.goals.every((g) => !g[1]) || R.moves < 4;
+  } });
+  b.run = { moves: 24, sector: 4, score: 7920, card: 1, meter: 24, hit: 0, goals: goalsOf(4) };
+  return b;
+}
+const hero = runner(), shop = runner();
+const SLOTS = [["1100011 0110110 0011100 0011100 0110110 1100011 0000000", "#fff", "hud.shuf", 2], ["1111110 1111111 1111101 0000001 0001111 0001000 0001000", "#00c8ff", "hud.brush", 1], ["1111111 0100010 0010100 0001000 0010100 0100010 1111111", "#00c8ff", "hud.undo", 1]].map(([i, ...x]) => [i.split(" "), ...x]);
+function screen(o, b, dt) {
+  const R = b.run, T = ART.txt, dim = "rgba(0,0,0,.6)", rect = (x, y, w, h, c) => { o.fillStyle = c; o.fillRect(x, y, w, h); }, edge = (x, y, w, h, c, k) => { o.strokeStyle = c; o.lineWidth = k; o.strokeRect(x, y, w, h); };
+  if (R.done && b.still()) { R.done = false; R.sector = R.sector < 8 ? R.sector + 1 : 4; if (R.sector === 4) R.score = 7920; R.moves = 24; R.goals = goalsOf(R.sector); }
+  R.hit = Math.max(0, R.hit - dt);
+  o.drawImage(BACK.keep(phoneBack, back, "p", reduce ? 0 : time), 0, 0, 360, 704);
+  rect(25.5, 21.5, 75, 46, "#111114"); edge(25.5, 21.5, 75, 46, "#3a3a40", 3); T(o, TX("hud.moves"), 63, 36, 8, "#ffcc00"); T(o, String(R.moves), 64, 60, 20);
+  R.goals.forEach(([c, n], i) => { const x = 146 + i * 54; ART.tile(o, x + 11, 44, 22, c, { skin }); if (n) T(o, String(n), x + 26, 50, 11, "#fff", "left"); else { o.strokeStyle = "#4dff5a"; o.lineWidth = 3; o.beginPath(); o.moveTo(x + 27, 45); o.lineTo(x + 31, 49); o.lineTo(x + 39, 40); o.stroke(); } });
+  rect(293, 63, 40, 9, "#1d1d21"); o.fillStyle = "#3a3a40"; ART.rr(o, 290, 21, 46, 46, 3); T(o, "X", 313, 49, 10);
+  T(o, TX("hud.sector", R.sector), 180, 158, 20); T(o, TX("hud.score") + " " + R.score.toLocaleString(pt() ? "pt-BR" : "en-US"), 180, 184, 14, "#a8a8b0", "center", "sk"); T(o, TX("hud.best"), 180, 205, 12, "#ffcc00", "center", "sk");
+  o.save(); o.translate(24, 218); o.scale(312 / 324, 312 / 324); b.draw(o, skin, false, true); o.restore();
+  rect(18, 542, 324, 22, dim); T(o, TX("hud.card", R.card), 24, 557, 8, "#fff", "left");
+  for (let i = 0; i < 16; i++) rect(94 + i * 11, 546, 9, 14, i < Math.floor(R.meter * 16 / 200) ? (R.hit ? "#00c8ff" : "#fff") : "#3a3a40");
+  T(o, R.meter + "/200", 338, 557, 8, R.hit ? "#00c8ff" : "#a8a8b0", "right");
+  SLOTS.forEach(([ic, ink, name, n], i) => { const x = 24 + i * 106, on = i < 2 || R.moves < 24; rect(x, 567, 100, 42, on ? "#1d1d21" : "#111114"); ART.pmap(o, ic, x + 9, 573, 3, on ? ink : "#6b6b73"); T(o, TX(name), x + 50, 604, 11, on ? "#fff" : "#6b6b73", "center", "sk");
+    for (let k = 0; k < n; k++) rect(x + 83 - k * 11, 578, 8, 11, on ? "#ffcc00" : "#6b6b73"); edge(x + 1, 568, 98, 40, on ? "#ffcc00" : "#3a3a40", 2); });
+  ["echo", "core", "bolt"].forEach((id, i) => { const x = 24 + i * 26; o.fillStyle = "#b44cff"; ART.rr(o, x, 616, 24, 28, 2); rect(x + 2, 622, 20, 20, "#111114"); ART.pmap(o, CARDS.find((c) => c.id === id).i, x + 5, 626, 2, "#b44cff"); });
+  rect(124, 670, 112, 21, dim); T(o, TX("hud.how"), 180, 684, 14, "#fff", "center", "sk"); rect(127, 688, 106, 2, "#6b6b73");
 }
 
 /* ---------------- 01: the board you play */
@@ -293,15 +311,17 @@ function dare() { model = (model + 1) % 3; drawShare(); const p = $("shareBtn");
 $("dare").addEventListener("click", dare); $("shareBtn").addEventListener("click", dare);
 
 /* ---------------- 05: skins and backgrounds, for the whole site */
-const chips = (box, list, get, set) => list.forEach(([id, n]) => {
+const chips = (box, list, get, set) => list.forEach(([id], i) => {
   const b = document.createElement("button"); b.type = "button"; b.dataset.id = id;
-  if (box === "skins") { const cv = document.createElement("canvas"); cv.width = cv.height = 11; cv.getContext("2d").drawImage(ART.pieceImg(id, list.findIndex((x) => x[0] === id) % 5), 0, 0); b.appendChild(cv); }
-  const s = document.createElement("span"); b.appendChild(s); $(box).appendChild(b);
+  if (box === "skins") { const cv = document.createElement("canvas"); cv.width = cv.height = 11; ART.ready.then(() => cv.getContext("2d").drawImage(ART.pieceImg(id, i % 5), 0, 0)); b.appendChild(cv); }
+  else b.style.setProperty("--i", i);
+  $(box).appendChild(b);
   b.addEventListener("click", () => { set(id); look(); sfx("flip"); const [x, y] = centre(b); burst(x, y, TILES.map((t) => t[0]), 18, 300); });
 });
 chips("skins", ART.SKINS, null, (id) => (skin = id)); chips("backs", BACKS, null, (id) => (back = id));
 function look() {
-  [["skins", ART.SKINS, skin], ["backs", BACKS, back]].forEach(([box, list, on]) => all("button", $(box)).forEach((b, i) => { b.setAttribute("aria-pressed", b.dataset.id === on); b.querySelector("span").textContent = L(list[i][1]); }));
+  [["skins", ART.SKINS, skin], ["backs", BACKS, back]].forEach(([box, list, on]) => { $(box + "Name").textContent = L(list.find((x) => x[0] === on)[1]);
+    all("button", $(box)).forEach((b, i) => { b.setAttribute("aria-pressed", b.dataset.id === on); b.title = L(list[i][1]); b.setAttribute("aria-label", b.title); }); });
   drawPieces(); drawPack();
 }
 
@@ -364,8 +384,8 @@ let last = performance.now();
 function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now; time += dt;
   pageBack(); if (!reduce) { parallax(dt); wireStep(dt); }
-  if (seen.has($("heroScreen"))) { if (!reduce) hero.step(dt); screen(fit($("heroScreen"), 360, 640), hero, back); }
-  if (seen.has($("skinScreen"))) { if (!reduce) shop.step(dt); screen(fit($("skinScreen"), 360, 640), shop, back); }
+  if (seen.has($("heroScreen"))) { if (!reduce) hero.step(dt); screen(fit($("heroScreen"), 360, PH), hero, dt); }
+  if (seen.has($("skinScreen"))) { if (!reduce) shop.step(dt); screen(fit($("skinScreen"), 360, PH), shop, dt); }
   if (seen.has(cvB)) { board.step(dt); const g = fit(cvB, 342, 342); g.translate(9, 9); board.draw(g, skin, !board.touched || board.idle > 7); }
   if (seen.has($("bossBack"))) bossBack();
   all(".boss").forEach((b) => seen.has(b) && drawBoss(b)); drawFx(dt);
