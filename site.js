@@ -390,8 +390,8 @@ function texts() {
 /* ---------------- sounds on buttons, and the speaker */
 const snd = $("sound"), sndPaint = () => { snd.classList.toggle("off", !SFX.on); snd.setAttribute("aria-pressed", SFX.on); snd.title = TX(SFX.on ? "snd.on" : "snd.off"); };
 snd.addEventListener("click", () => { SFX.toggle(); sndPaint(); sfx("click"); });
-/* the Google Play button of the sections is a copy of the one in the download section */
-all("[data-store]").forEach((d) => { const b = $("store").cloneNode(true); b.removeAttribute("id"); d.append(b); });
+/* the store buttons of the sections are copies of the ones in the download section */
+all("[data-store]").forEach((d) => { const b = $("stores").cloneNode(true); b.removeAttribute("id"); d.append(b); });
 all(".top .pbtn, .scroll-hint, #packAgain").forEach((b) => b.addEventListener("click", () => sfx("click")));
 all(".links a").forEach((a) => a.addEventListener("mouseenter", () => sfx("blip")));
 all("canvas.boss.hero-boss").forEach((b) => b.addEventListener("click", () => { sfx("boss"); burst(mouse.x, mouse.y, ["#b44cff", "#e0b0ff", "#4dff5a"], 30, 420); }));

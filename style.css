@@ -232,7 +232,8 @@ h3 { font-size: 30px; line-height: 1.3; color: var(--b, #fff); text-shadow: 3px 
 .social .pbtn { width: 60px; min-height: 56px; padding: 0; }
 .social svg { fill: currentColor; }
 .social [aria-disabled="true"] { cursor: default; }
-.store { min-height: 74px; padding: 10px 28px; }
+.stores { display: flex; flex-wrap: wrap; gap: 20px; } .goal-in .stores { justify-content: center; }
+.store { width: 280px; justify-content: flex-start; min-height: 74px; padding: 10px 28px; }
 .store[aria-disabled="true"] { cursor: default; }
 .store .ico { width: 34px; height: 34px; fill: #000; }
 .store span { text-align: left; } .store b { font-weight: 400; display: block; font-size: 16px; }
@@ -294,7 +295,7 @@ html:not([lang|="pt"]) [data-only="pt"], html[lang|="pt"] [data-only="en"] { dis
   .top { padding-left: 12px; gap: 6px; } .logo { font-size: 12px; } .nav-right { gap: 2px; } .pbtn.small { padding: 4px 10px; font-size: 10px; margin-left: 4px; }
   .lang-btn { min-width: 36px; padding: 0 4px; } .sound { width: 36px; padding: 6px; }
   .skins { gap: 10px; } .skins button { font-size: 10px; }
-  .store { padding: 8px 16px; min-height: 64px; } .store b { font-size: 13px; }
+  .store { width: 222px; padding: 8px 16px; min-height: 64px; } .store b { font-size: 13px; }
   .goal-in p { font-size: 19px; }
   .doc.pbox, .post { padding: 24px 20px; }
   .post .cover { width: calc(100% + 40px); margin: -24px -20px 18px; }

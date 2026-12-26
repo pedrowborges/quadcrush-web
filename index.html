@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png?v=2">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -160,8 +160,11 @@
   <div class="goal-in">
     <h2 data-i18n="get.h">Your turn</h2>
     <p data-i18n="get.p">Free to play. Premium removes the ads with a single purchase.</p>
-    <!-- when the game is out: put the store address in href and remove aria-disabled (the buttons in the sections copy this one) -->
-    <a class="pbtn yellow store" id="store" role="link" aria-disabled="true"><svg class="ico" viewBox="176 356 100 113" aria-hidden="true"><path fill-rule="evenodd" d="M229.27,412.54l-51.37-51.27c-0.59,1.19-0.94,2.65-0.94,4.42v93.72c0,1.79,0.36,3.28,0.97,4.47L229.27,412.54z"/><path fill-rule="evenodd" d="M232.24,409.57l15.82-15.82l-60.32-34.27c-1.71-0.98-3.32-1.44-4.76-1.44c-0.73,0-1.4,0.13-2.02,0.36 L232.24,409.57z"/><path fill-rule="evenodd" d="M270.37,406.43l-18.49-10.51l-16.64,16.64l16.64,16.6l18.49-10.51C276.29,415.3,276.29,409.79,270.37,406.43z"/><path fill-rule="evenodd" d="M232.28,415.54l-51.17,51.19c1.83,0.62,4.12,0.32,6.63-1.1l60.36-34.31L232.28,415.54z"/></svg><span><b>Google Play</b><small data-i18n="soon">coming soon</small></span></a>
+    <!-- when the game is out: put the store address in href and remove aria-disabled (the buttons in the sections copy these) -->
+    <div class="stores" id="stores">
+    <a class="pbtn yellow store" role="link" aria-disabled="true"><svg class="ico" viewBox="176 356 100 113" aria-hidden="true"><path fill-rule="evenodd" d="M229.27,412.54l-51.37-51.27c-0.59,1.19-0.94,2.65-0.94,4.42v93.72c0,1.79,0.36,3.28,0.97,4.47L229.27,412.54z"/><path fill-rule="evenodd" d="M232.24,409.57l15.82-15.82l-60.32-34.27c-1.71-0.98-3.32-1.44-4.76-1.44c-0.73,0-1.4,0.13-2.02,0.36 L232.24,409.57z"/><path fill-rule="evenodd" d="M270.37,406.43l-18.49-10.51l-16.64,16.64l16.64,16.6l18.49-10.51C276.29,415.3,276.29,409.79,270.37,406.43z"/><path fill-rule="evenodd" d="M232.28,415.54l-51.17,51.19c1.83,0.62,4.12,0.32,6.63-1.1l60.36-34.31L232.28,415.54z"/></svg><span><b>Google Play</b><small data-i18n="soon">coming soon</small></span></a>
+    <a class="pbtn yellow store" role="link" aria-disabled="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><b>App Store</b><small data-i18n="soon">coming soon</small></span></a>
+    </div>
   </div>
   <div class="goal" id="goal">
     <canvas class="corner" data-c="1"></canvas><canvas class="corner" data-c="1"></canvas><canvas class="corner" data-c="1"></canvas><canvas class="corner" data-c="1"></canvas>
@@ -185,6 +188,6 @@
 <script src="sfx.js?v=2"></script>
 <script src="art.js?v=2"></script>
 <script src="board.js?v=1"></script>
-<script src="site.js?v=11"></script>
+<script src="site.js?v=12"></script>
 </body>
 </html>
