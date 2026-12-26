@@ -5,10 +5,12 @@
   const LANGS = ["en", "pt"];
   const S = {   // key: [en, pt]
     title: ["Quadcrush · Close the square, crush the color", "Quadcrush · Feche o quadrado, exploda a cor"],
-    desc: ["Quadcrush is an arcade puzzle for Android. Link pieces of the same color, close a square and clear the whole color from the board.",
-      "Quadcrush é um puzzle arcade para Android. Conecte peças da mesma cor, feche um quadrado e limpe a cor inteira do tabuleiro."],
+    desc: ["Quadcrush is an arcade puzzle for Android and iOS. Link pieces of the same color, close a square and clear the whole color from the board.",
+      "Quadcrush é um puzzle arcade para Android e iOS. Conecte peças da mesma cor, feche um quadrado e limpe a cor inteira do tabuleiro."],
     "nav.connect": ["Connect", "Conecte"], "nav.bosses": ["Bosses", "Chefes"], "nav.daily": ["Daily", "Diário"], "nav.yours": ["Style", "Estilo"],
     download: ["Download", "Baixar"],
+    "soon.big": ["COMING SOON", "EM BREVE"], "soon.where": ["for Android and iOS", "para Android e iOS"],
+    "soon.phone": ["Quadcrush on a phone: a line closes a square and the whole color explodes", "Quadcrush no celular: uma linha fecha um quadrado e a cor inteira explode"],
     intro: ["A color puzzle<br>for Android", "Um puzzle de cores<br>para Android"],
     tagline: ["Close the square,<br><em>crush the color!</em>", "Feche o quadrado,<br><em>exploda a cor!</em>"],
     how: ["How it works", "Como funciona"],

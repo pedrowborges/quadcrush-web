@@ -1,29 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- "coming soon" page. The full page is index_lancamento.html: on launch day, copy it over this file -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quadcrush · Close the square, crush the color</title>
-<meta name="description" content="Quadcrush is an arcade puzzle for Android. Link pieces of the same color, close a square and clear the whole color from the board.">
+<meta name="description" content="Quadcrush is an arcade puzzle for Android and iOS. Link pieces of the same color, close a square and clear the whole color from the board.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png?v=2">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="style.css?v=18">
-<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="soon.css?v=1">
 </head>
-<body>
+<body class="soon">
 <canvas id="back" aria-hidden="true"></canvas>
-<svg id="wire" aria-hidden="true"></svg>
-<canvas id="fx" aria-hidden="true"></canvas>
-<div id="stamp" aria-hidden="true">SQUARE!</div>
-
-<!-- top bar -->
-<header class="top">
-  <a class="logo" href="#top" aria-label="Quadcrush">QUAD<i>C</i><i>R</i><i>U</i><i>S</i><i>H</i></a>
-  <nav class="links">
-    <a href="#connect" data-i18n="nav.connect">Connect</a><a href="#run">Run</a><a href="#bosses" data-i18n="nav.bosses">Bosses</a><a href="#daily" data-i18n="nav.daily">Daily</a><a href="#yours" data-i18n="nav.yours">Yours</a>
-  </nav>
-  <div class="nav-right">
+<header>
     <div class="lang">
       <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">EN</button>
       <ul class="lang-list pbox" id="langList" role="listbox" hidden>
@@ -31,164 +22,33 @@
         <li data-lang="pt" lang="pt-BR" role="option" tabindex="0">Português</li>
       </ul>
     </div>
-    <button class="sound" id="sound" type="button" aria-label="Sound"><svg class="i-on" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4h2v4H1zM3 3h1v6H3zM4 2h1v8H4zM5 1h1v10H5zM7 4h1v4H7zM9 2h1v1H9zM10 3h1v6h-1zM9 9h1v1H9z"/></svg><svg class="i-off" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4h2v4H1zM3 3h1v6H3zM4 2h1v8H4zM5 1h1v10H5zM7 4h1v1H7zM8 5h1v2H8zM9 4h1v1H9zM7 7h1v1H7zM9 7h1v1H9z"/></svg></button>
-    <a class="pbtn small yellow" href="#download" data-i18n="download">Download</a>
-  </div>
 </header>
 
-<!-- 0 · hero -->
-<section class="hero" id="top">
-  <div class="sky" id="sky" aria-hidden="true"></div>
-  <p class="intro" data-speed=".2" data-i18n="intro">A color puzzle<br>for Android</p>
-  <h1 class="big" aria-label="Quadcrush">
-    <span class="quad" data-speed=".2" aria-hidden="true">QUAD</span>
-    <span class="crush" data-speed=".2" aria-hidden="true"><i>C</i><i>R</i><i>U</i><i>S</i><i>H</i></span>
-  </h1>
-  <div class="phone hero-phone" data-speed=".18"><canvas id="heroScreen" role="img" aria-label="Quadcrush on a phone: a line closes a square and the whole color explodes"></canvas></div>
-  <div class="hero-boss" id="heroBoss" data-speed="-.08">
-    <span class="hb-life" id="hbLife" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <button class="hb-hit" id="hbHit" type="button"><span class="hb-body" id="hbBody"><canvas class="boss" data-boss="infeccao" aria-hidden="true"></canvas></span></button>
-    <a class="pbtn yellow hb-end" id="hbEnd" href="#download" data-i18n="hero.end" hidden>Now try it in the game</a>
-    <p class="hb-count" id="hbCount" aria-live="polite"></p>
-  </div>
-  <p class="tagline" data-speed=".2" data-i18n="tagline">Close the square,<br><em>crush the color!</em></p>
-  <a class="scroll-hint" href="#connect"><canvas class="piece" id="wireStart" data-c="2" aria-hidden="true"></canvas><span data-i18n="how">How it works</span></a>
-</section>
-
-<!-- 01 · connect -->
-<section class="feat" id="connect" style="--c:#00c8ff">
-  <div class="ghost right" data-drift="1" data-i18n="connect.ghost">LINK</div>
-  <div class="feat-row">
-    <div class="play pbox">
-      <div class="play-top"><span><small data-i18n="hud.score">SCORE</small><b id="score">0</b></span><span><small data-i18n="hud.squares">SQUARES</small><b id="squares">0</b></span></div>
-      <canvas id="board" role="img" aria-label="Playable Quadcrush board"></canvas>
-      <p class="play-tip" id="tip" aria-live="polite"></p>
-    </div>
-    <div class="copy">
-      <canvas class="node" data-c="2" aria-hidden="true"></canvas>
-      <span class="num">01.</span>
-      <h2 data-i18n="connect.h">Link and close</h2>
-      <p data-i18n="connect.p">Drag through pieces of the same color. Come back to a piece you already linked and the line closes a square: every piece of that color leaves the board.</p>
-      <p class="hey" data-i18n="connect.try">This board is real. Play it.</p>
-      <div class="get" data-store></div>
-    </div>
-  </div>
-</section>
-
-<!-- 02 · run -->
-<section class="feat flip" id="run" style="--c:#ff4fd8">
-  <div class="ghost" data-drift="-1">RUN</div>
-  <div class="feat-row">
-    <div class="copy">
-      <canvas class="node" data-c="4" aria-hidden="true"></canvas>
-      <span class="num">02.</span>
-      <h2 data-i18n="run.h">Cards that break the rules</h2>
-      <p data-i18n="run.p">A Run has no end. Fill the bar, open a pack and choose one of three cards: link diagonally, leave bombs, call lightning. A boss shows up every 3 sectors, and your best sector is saved. How far can you go?</p>
-      <div class="get" data-store></div>
-    </div>
-    <div class="pack-zone" id="packZone">
-      <button class="pack" id="pack" type="button" data-i18n-label="pack.open" aria-label="Open the pack"><canvas id="packTop"></canvas><canvas id="packBody"></canvas><span class="sheen" aria-hidden="true"></span></button>
-      <div class="hand" id="hand"></div>
-      <div class="card-info" id="cardInfo" aria-live="polite"><p data-i18n="pack.hint">Tap the pack to open it</p></div>
-      <button class="pbtn" id="packAgain" type="button" data-i18n="pack.again" hidden>Open another</button>
-    </div>
-  </div>
-</section>
-
-<!-- 03 · bosses -->
-<section class="feat bosses" id="bosses" style="--c:#ff2e2e">
-  <canvas class="boss-back" id="bossBack" aria-hidden="true"></canvas>
-  <div class="ghost center" data-drift="-1" data-i18n="boss.ghost">BOSS</div>
-  <div class="copy wide">
-    <canvas class="node" data-c="0" aria-hidden="true"></canvas>
-    <span class="num">03.</span>
-    <h2 data-i18n="boss.h">8 bosses, 8 rules</h2>
-    <p data-i18n="boss.p">Each boss changes how the board works. Pick one to see what it does.</p>
-  </div>
-  <div class="arena">
-    <button class="big-boss" id="bigBoss" type="button"><canvas class="boss" id="bossCanvas" data-boss="muralha"></canvas></button>
-    <div class="boss-text" aria-live="polite">
-      <h3 id="bossName">WALL</h3>
-      <p class="tag" id="bossTag"></p>
-      <p class="rule pbox" id="bossRule"></p>
-    </div>
-  </div>
-  <div class="boss-row" id="bossRow"></div>
-</section>
-
-<!-- 04 · daily -->
-<section class="feat" id="daily" style="--c:#4dff5a">
-  <div class="ghost right" data-drift="1" data-i18n="daily.ghost">TODAY</div>
-  <div class="feat-row">
-    <button class="phone card-phone" id="shareBtn" type="button" data-speed=".12" data-i18n-label="daily.next" aria-label="Show another card design"><canvas id="share"></canvas></button>
-    <div class="copy">
-      <canvas class="node" data-c="3" aria-hidden="true"></canvas>
-      <span class="num">04.</span>
-      <h2 data-i18n="daily.h">A new challenge every day</h2>
-      <p data-i18n="daily.p">The Daily is the same board for everyone. The Weekly is seven levels with a twist, and the last one is a boss. Share your score and dare your friends.</p>
-      <div class="clocks">
-        <div class="pbox"><small data-i18n="daily.day">NEXT DAILY IN</small><b id="clockDay">00:00:00</b></div>
-        <div class="pbox"><small data-i18n="daily.week">NEXT WEEKLY IN</small><b id="clockWeek">0D 00H</b></div>
-      </div>
-      <button class="pbtn foil" id="dare" type="button" data-i18n="daily.dare">SHARE IT</button>
-    </div>
-  </div>
-</section>
-
-<!-- 05 · make it yours -->
-<section class="feat flip" id="yours" style="--c:#ffcc00">
-  <div class="ghost" data-drift="1" data-i18n="yours.ghost">STYLE</div>
-  <div class="feat-row">
-    <div class="copy">
-      <canvas class="node" data-c="1" aria-hidden="true"></canvas>
-      <span class="num">05.</span>
-      <h2 data-i18n="yours.h">Make it yours</h2>
-      <p data-i18n="yours.p">Skins and backgrounds are bought with coins you win by playing. Play it your way!</p>
-      <small class="label"><span data-i18n="yours.skins">SKINS</span> <b id="skinsName"></b></small>
-      <div class="skins" id="skins"></div>
-      <small class="label"><span data-i18n="yours.backs">BACKGROUNDS</span> <b id="backsName"></b></small>
-      <div class="backs" id="backs"></div>
-      <div class="get" data-store></div>
-    </div>
-    <div class="phone" data-speed=".12"><canvas id="skinScreen" role="img" aria-label="The board with the chosen skin and background"></canvas></div>
-  </div>
-</section>
-
-<!-- download: the wire closes a square around the video -->
-<section class="download" id="download" style="--c:#ffcc00">
-  <div class="ghost center" data-drift="-1" data-i18n="get.ghost">PLAY</div>
-  <div class="goal-in">
-    <h2 data-i18n="get.h">Your turn</h2>
-    <p data-i18n="get.p">Free to play. Premium removes the ads with a single purchase.</p>
-    <!-- when the game is out: put the store address in href and remove aria-disabled (the buttons in the sections copy these) -->
-    <div class="stores" id="stores">
-    <a class="pbtn yellow store" role="link" aria-disabled="true"><svg class="ico" viewBox="176 356 100 113" aria-hidden="true"><path fill-rule="evenodd" d="M229.27,412.54l-51.37-51.27c-0.59,1.19-0.94,2.65-0.94,4.42v93.72c0,1.79,0.36,3.28,0.97,4.47L229.27,412.54z"/><path fill-rule="evenodd" d="M232.24,409.57l15.82-15.82l-60.32-34.27c-1.71-0.98-3.32-1.44-4.76-1.44c-0.73,0-1.4,0.13-2.02,0.36 L232.24,409.57z"/><path fill-rule="evenodd" d="M270.37,406.43l-18.49-10.51l-16.64,16.64l16.64,16.6l18.49-10.51C276.29,415.3,276.29,409.79,270.37,406.43z"/><path fill-rule="evenodd" d="M232.28,415.54l-51.17,51.19c1.83,0.62,4.12,0.32,6.63-1.1l60.36-34.31L232.28,415.54z"/></svg><span><b>Google Play</b><small data-i18n="soon">coming soon</small></span></a>
-    <a class="pbtn yellow store" role="link" aria-disabled="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><b>App Store</b><small data-i18n="soon">coming soon</small></span></a>
-    </div>
-  </div>
-  <div class="goal" id="goal">
-    <canvas class="corner" data-c="1"></canvas><canvas class="corner" data-c="1"></canvas><canvas class="corner" data-c="1"></canvas><canvas class="corner" data-c="1"></canvas>
-    <!-- the YouTube video goes in here: put its link in YOUTUBE, in site.js -->
-    <div class="video" id="video"></div>
-  </div>
+<main id="download">
+  <div class="name">
+    <h1 class="big" aria-label="Quadcrush"><span class="quad" aria-hidden="true">QUAD</span><span class="crush" aria-hidden="true"><i>C</i><i>R</i><i>U</i><i>S</i><i>H</i></span></h1>
+    <p class="tagline" data-i18n="tagline">Close the square,<br><em>crush the color!</em></p>
+    <p class="when" data-i18n="soon.big">COMING SOON</p>
+    <p class="where" data-i18n="soon.where">for Android and iOS</p>
   <!-- social: to turn one on, add href="https://…" target="_blank" rel="noopener" and remove role and aria-disabled -->
   <div class="social">
-    <a class="pbtn" role="link" aria-disabled="true" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 16 12" width="32" height="24" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h12v1h-12zM1 1h14v1h-14zM0 2h16v1h-16zM0 3h6v1h-6zM8 3h8v1h-8zM0 4h6v1h-6zM10 4h6v1h-6zM0 5h6v1h-6zM12 5h4v1h-4zM0 6h6v1h-6zM12 6h4v1h-4zM0 7h6v1h-6zM10 7h6v1h-6zM0 8h6v1h-6zM8 8h8v1h-8zM0 9h16v1h-16zM1 10h14v1h-14zM2 11h12v1h-12z"/></svg></a>
+    <a class="pbtn" href="https://www.youtube.com/@WoltanStudio" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 16 12" width="32" height="24" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h12v1h-12zM1 1h14v1h-14zM0 2h16v1h-16zM0 3h6v1h-6zM8 3h8v1h-8zM0 4h6v1h-6zM10 4h6v1h-6zM0 5h6v1h-6zM12 5h4v1h-4zM0 6h6v1h-6zM12 6h4v1h-4zM0 7h6v1h-6zM10 7h6v1h-6zM0 8h6v1h-6zM8 8h8v1h-8zM0 9h16v1h-16zM1 10h14v1h-14zM2 11h12v1h-12z"/></svg></a>
     <a class="pbtn" role="link" aria-disabled="true" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 14 14" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h10v1h-10zM1 1h12v1h-12zM0 2h2v1h-2zM12 2h2v1h-2zM0 3h2v1h-2zM9 3h2v1h-2zM12 3h2v1h-2zM0 4h2v1h-2zM5 4h4v1h-4zM12 4h2v1h-2zM0 5h2v1h-2zM4 5h6v1h-6zM12 5h2v1h-2zM0 6h2v1h-2zM4 6h2v1h-2zM8 6h2v1h-2zM12 6h2v1h-2zM0 7h2v1h-2zM4 7h2v1h-2zM8 7h2v1h-2zM12 7h2v1h-2zM0 8h2v1h-2zM4 8h6v1h-6zM12 8h2v1h-2zM0 9h2v1h-2zM5 9h4v1h-4zM12 9h2v1h-2zM0 10h2v1h-2zM12 10h2v1h-2zM0 11h2v1h-2zM12 11h2v1h-2zM1 12h12v1h-12zM2 13h10v1h-10z"/></svg></a>
     <a class="pbtn" role="link" aria-disabled="true" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 13 14" width="26" height="28" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 0h3v1h-3zM6 1h3v1h-3zM6 2h4v1h-4zM6 3h6v1h-6zM6 4h7v1h-7zM6 5h7v1h-7zM2 6h3v1h-3zM6 6h3v1h-3zM10 6h3v1h-3zM1 7h4v1h-4zM6 7h3v1h-3zM0 8h5v1h-5zM6 8h3v1h-3zM0 9h3v1h-3zM6 9h3v1h-3zM0 10h3v1h-3zM6 10h3v1h-3zM0 11h3v1h-3zM5 11h4v1h-4zM1 12h7v1h-7zM2 13h5v1h-5z"/></svg></a>
   </div>
-</section>
+  </div>
+  <div class="phone"><canvas id="heroScreen" role="img" data-i18n-label="soon.phone" aria-label="Quadcrush on a phone: a line closes a square and the whole color explodes"></canvas></div>
+</main>
 
 <footer class="foot">
   <span class="foot-brand"><a class="foot-logo" href="https://woltanstudio.com" target="_blank" rel="noopener" title="Woltan Studio"><img src="img/woltangames.png" alt="Woltan Games" width="34" height="26"></a><span>© 2026 Quadcrush</span></span>
   <nav><a href="blog.html" data-i18n="news">News</a><a href="privacy.html" data-i18n="privacy">Privacy</a><a href="mailto:woltanstudio@gmail.com" data-i18n="support">Support</a><a href="terms.html" data-i18n="terms">Terms</a></nav>
 </footer>
 
-<script src="i18n.js?v=8"></script>
-<script src="sfx.js?v=2"></script>
+<script src="i18n.js?v=9"></script>
 <script src="art.js?v=3"></script>
 <script src="backs.js?v=1"></script>
 <script src="board.js?v=2"></script>
-<script src="site.js?v=14"></script>
+<script src="soon.js?v=1"></script>
 </body>
 </html>
