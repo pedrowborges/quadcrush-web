@@ -44,8 +44,8 @@
 
     "yours.ghost": ["STYLE", "ESTILO"],
     "yours.h": ["Make it yours", "Do seu jeito"],
-    "yours.p": ["Skins and backgrounds are bought with coins you win by playing. Pick one here and this whole site changes with it.",
-      "Skins e fundos são comprados com moedas que você ganha jogando. Escolha aqui e o site inteiro muda junto."],
+    "yours.p": ["Skins and backgrounds are bought with coins you win by playing. Play it your way!",
+      "Skins e fundos são comprados com moedas que você ganha jogando. Jogue do seu jeito!"],
     "yours.skins": ["SKINS", "SKINS"], "yours.backs": ["BACKGROUNDS", "FUNDOS"],
 
     "get.ghost": ["PLAY", "JOGUE"],
