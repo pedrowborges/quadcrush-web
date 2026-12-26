@@ -257,6 +257,8 @@ body[data-page] { min-height: 100vh; display: flex; flex-direction: column; back
 .post { margin-bottom: 34px; } .post h2 { margin-top: 0; font-size: 22px; color: #fff; }
 .post img { width: 100%; height: auto; margin: 0 0 22px; }
 .post .cover { width: calc(100% + 76px); max-width: none; margin: -34px -38px 24px; }   /* flush with the box edges */
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 14px; margin-top: 28px; padding-top: 24px; border-top: 3px solid #333; }
+.share > span { margin-right: 4px; } .share a.pbtn { color: var(--t); }
 html:not([lang|="pt"]) [data-only="pt"], html[lang|="pt"] [data-only="en"] { display: none; }
 
 /* ------- small screens */
