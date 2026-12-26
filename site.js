@@ -43,24 +43,20 @@ function drawFx(dt) {
   fxg.globalAlpha = 1;
 }
 
-/* ---------------- backgrounds: behind the page (the ones inside the phone are in backs.js) */
-function drawBack(o, id, t, W, H, sy = 0) {
+/* ---------------- behind the page: always the same stars. The background picked in 05 changes only inside the phones (backs.js) */
+function stars(o, t, W, H, sy) {
   o.fillStyle = "#000"; o.fillRect(0, 0, W, H);
   const wrap = (v, m) => ((v % m) + m) % m;
-  if (id === "estrelas") for (let i = 0; i < W * H / 3400; i++) { const deep = i % 3, x = (i * 97.3) % W, y = wrap(i * 173.7 - sy * (.04 + deep * .05), H), on = Math.sin(t * 2 + i) > .4, s = deep === 2 && on ? 3 : 2; o.fillStyle = on ? "#c8c8d0" : "#3a3a44"; o.fillRect(Math.round(x), Math.round(y), s, s); }
-  if (id === "chuva") { o.fillStyle = "#1a566f"; for (let i = 0; i < W * H / 5200; i++) o.fillRect(Math.round((i * 53.9) % W), Math.round(wrap(t * (200 + i % 5 * 30) + i * 131 - sy * .1, H + 40) - 30), 2, 14); }
-  if (id === "grade") { o.fillStyle = "#4a0a3e"; for (let x = 0; x < W; x += 30) o.fillRect(x, 0, 2, H); for (let y = wrap(t * 20 - sy * .15, 30); y < H; y += 30) o.fillRect(0, Math.round(y), W, 2); }
-  if (id === "circuito") for (let i = 0; i < W * H / 9000; i++) { const x = (i * 171) % (W + 200) - 200, y = wrap(i * 46 - sy * .08, H + 60) - 30, r = Math.round; o.fillStyle = "#0b4413"; o.fillRect(x, r(y), 160, 2); o.fillRect(x + 160, r(y), 2, 24); o.fillRect(x + 160, r(y) + 24, 40, 2); o.fillStyle = Math.sin(t * 3 + i) > 0 ? "#3fce4a" : "#0b4413"; o.fillRect(x + 198, r(y) + 21, 6, 6); }
+  for (let i = 0; i < W * H / 3400; i++) { const deep = i % 3, x = (i * 97.3) % W, y = wrap(i * 173.7 - sy * (.04 + deep * .05), H), on = Math.sin(t * 2 + i) > .4, s = deep === 2 && on ? 3 : 2; o.fillStyle = on ? "#c8c8d0" : "#3a3a44"; o.fillRect(Math.round(x), Math.round(y), s, s); }
 }
-const backCv = $("back"); let backAt = -1, backKey = "";
-const phoneBack = document.createElement("canvas"), pageId = () => (["", "chuva", "grade", "circuito"].includes(back) ? back : "estrelas");   // the page keeps its own drawings
+const phoneBack = document.createElement("canvas"), backCv = $("back"); let backAt = -1, backKey = "";
 function pageBack() {
-  const key = pageId() + innerWidth + "x" + innerHeight + scrollY, step = Math.floor(time * 15);
+  const key = innerWidth + "x" + innerHeight + "," + scrollY, step = Math.floor(time * 15);
   if (step === backAt && key === backKey) return;
   if (reduce && key === backKey) return;
   backAt = step; backKey = key;
   if (backCv.width !== innerWidth || backCv.height !== innerHeight) { backCv.width = innerWidth; backCv.height = innerHeight; }
-  drawBack(backCv.getContext("2d"), pageId(), reduce ? 0 : time, innerWidth, innerHeight, scrollY);
+  stars(backCv.getContext("2d"), reduce ? 0 : time, innerWidth, innerHeight, scrollY);
 }
 
 /* ---------------- the floating pieces of the first screen: click one and it bursts */
